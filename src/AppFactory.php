@@ -13,7 +13,7 @@ class AppFactory{
     $app = SlimFactory::create();
     $app->addRoutingMiddleware();
     $app->addErrorMiddleware(false, true, true);
-    $app->get('/health', function (Request $request, Response): Response{
+    $app->get('/health', function (Request $request, Response $response): Response{
       $data = ["ok" => true];
       $json = json_encode($data);
 
